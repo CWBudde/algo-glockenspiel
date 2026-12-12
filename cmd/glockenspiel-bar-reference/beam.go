@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+const uniformBeamModel = "uniform-rectangular-free-free-euler-bernoulli-bending"
+
 // solve is the weak-axis Euler–Bernoulli model of a uniform rectangular bar
 // with perfectly free ends. Translation and rotation are rigid-body modes
 // and are not included. Neither loss nor radiation is modeled.
@@ -68,7 +70,7 @@ func solve(bar geometry, count int) (prediction, error) {
 		return prediction{}, errors.New("geometry is outside the numeric range")
 	}
 
-	result := prediction{1, "uniform-rectangular-free-free-euler-bernoulli-bending", bar, make([]mode, 0, count)}
+	result := prediction{1, uniformBeamModel, bar, make([]mode, 0, count)}
 	for n := 1; n <= count; n++ {
 		root := bendingRoot(n)
 		frequency := root * root * hzScale
