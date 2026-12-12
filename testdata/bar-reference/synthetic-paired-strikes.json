@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic arithmetic fixture, not recordings or measured bar data",
+  "impulse_mode": "measured",
+  "mode_numbers": [1, 2],
+  "calibration": {
+    "strike_fraction": 0.25,
+    "takes": [
+      {
+        "id": "synthetic-quarter-a",
+        "impulse_ns": 0.1,
+        "peaks": [
+          {"number": 1, "frequency_hz": 1382, "attack_dbfs": -42},
+          {"number": 2, "frequency_hz": 3812, "attack_dbfs": -34}
+        ]
+      },
+      {
+        "id": "synthetic-quarter-b",
+        "impulse_ns": 0.2,
+        "peaks": [
+          {"number": 1, "frequency_hz": 1384, "attack_dbfs": -35.979400086720375},
+          {"number": 2, "frequency_hz": 3814, "attack_dbfs": -27.979400086720375}
+        ]
+      }
+    ]
+  },
+  "held_out": {
+    "strike_fraction": 0.5,
+    "takes": [
+      {
+        "id": "synthetic-center-a",
+        "impulse_ns": 0.1,
+        "peaks": [
+          {"number": 1, "frequency_hz": 1383, "attack_dbfs": -27},
+          {"number": 2, "detection_ceiling_dbfs": -74}
+        ]
+      },
+      {
+        "id": "synthetic-center-b",
+        "impulse_ns": 0.1,
+        "peaks": [
+          {"number": 1, "frequency_hz": 1385, "attack_dbfs": -25},
+          {"number": 2, "detection_ceiling_dbfs": -72}
+        ]
+      }
+    ]
+  }
+}

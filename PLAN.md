@@ -1903,6 +1903,8 @@ dependence improve the reduced instrument. See [Beaton & Scavone on 3D modal ana
 - [ ] Start with one measured steel bar: record geometry (including any undercut), material
       assumptions, support position, mallet and strike positions. Compare a free-free beam baseline
       to mesh-converged 3D elastic eigenmodes; label bending and torsional modes before fitting.
+- [x] Add an offline frozen-prediction [paired-strike comparison](docs/offline-bar-reference.md#frozen-paired-strike-comparison)
+      and exercise its impulse, repeatability and non-detection logic on synthetic observations.
 - [ ] Predict modal participation at two strike positions before inspecting the second recording.
       Validate frequencies, the relative excitation of partials and repeatability with controlled
       strikes. Keep material damping, support losses and radiation gains separate from what an

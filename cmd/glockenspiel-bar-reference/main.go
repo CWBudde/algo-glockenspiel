@@ -1,7 +1,8 @@
-// Command glockenspiel-bar-reference predicts bending modes for an ideal bar.
+// Command glockenspiel-bar-reference predicts and compares bending modes for an ideal bar.
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -42,6 +43,10 @@ func main() {
 }
 
 func run(args []string, out, stderr io.Writer) error {
+	if len(args) > 0 && args[0] == "compare" {
+		return runCompare(args[1:], out, stderr)
+	}
+
 	flags := flag.NewFlagSet("glockenspiel-bar-reference", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	input := flags.String("input", "", "path to geometry JSON")
@@ -59,24 +64,9 @@ func run(args []string, out, stderr io.Writer) error {
 		return errors.New("usage: glockenspiel-bar-reference -input BAR.json [-modes N]")
 	}
 
-	f, err := os.Open(*input)
-	if err != nil {
-		return err
-	}
-
-	defer func() { _ = f.Close() }()
-
-	decoder := json.NewDecoder(f)
-	decoder.DisallowUnknownFields()
-
 	var bar geometry
-	if err := decoder.Decode(&bar); err != nil {
-		return fmt.Errorf("decode geometry: %w", err)
-	}
-
-	var extra json.RawMessage
-	if err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {
-		return errors.New("input must contain exactly one geometry object")
+	if _, err := readDocument(*input, &bar); err != nil {
+		return err
 	}
 
 	result, err := solve(bar, *count)
@@ -84,8 +74,33 @@ func run(args []string, out, stderr io.Writer) error {
 		return err
 	}
 
+	return writeDocument(out, result)
+}
+
+func readDocument(path string, target any) ([]byte, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+
+	if err := decoder.Decode(target); err != nil {
+		return nil, fmt.Errorf("decode %s: %w", path, err)
+	}
+
+	var extra json.RawMessage
+	if err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {
+		return nil, fmt.Errorf("%s must contain exactly one JSON document", path)
+	}
+
+	return data, nil
+}
+
+func writeDocument(out io.Writer, value any) error {
 	encoder := json.NewEncoder(out)
 	encoder.SetIndent("", "  ")
 
-	return encoder.Encode(result)
+	return encoder.Encode(value)
 }
