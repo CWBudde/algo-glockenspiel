@@ -16,17 +16,18 @@ A small, fast, SIMD-friendly oscillator bank and the tooling around it:
 
 ## Phase index
 
-| Phase | Title                        | Status                                    |
-| ----- | ---------------------------- | ----------------------------------------- |
-| 0     | Unblock                      | done                                      |
-| 1     | Configurable oscillator bank | done                                      |
-| 2     | Real SIMD on three targets   | done                                      |
-| 3     | Optimizer                    | done                                      |
-| 4     | Serve and the optimizer UI   | done                                      |
-| 5     | Web app                      | open — 5.1–5.6 done; payload size remains |
-| 6     | Split out VST3               | done                                      |
-| 7     | Documentation                | open — 7.1 and 7.2 done                   |
-| 8     | Training                     | done — 8.0–8.10                           |
+| Phase | Title                          | Status                                                  |
+| ----- | ------------------------------ | ------------------------------------------------------- |
+| 0     | Unblock                        | done                                                    |
+| 1     | Configurable oscillator bank   | done                                                    |
+| 2     | Real SIMD on three targets     | done                                                    |
+| 3     | Optimizer                      | done                                                    |
+| 4     | Serve and the optimizer UI     | done                                                    |
+| 5     | Web app                        | open — 5.1–5.6 done; payload size remains               |
+| 6     | Split out VST3                 | done                                                    |
+| 7     | Documentation                  | open — 7.1 and 7.2 done                                 |
+| 8     | Training                       | done — 8.0–8.10                                         |
+| 9     | Presets from the sample packs  | measured — outstanding promotion is a separate decision |
 | 10    | Offline physical bar reference | started — uniform bending baseline; measurement pending |
 
 Closed phases are summarised here and documented in full under [docs/](docs/); the detail that

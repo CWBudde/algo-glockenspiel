@@ -45,36 +45,47 @@ func run(args []string, out, stderr io.Writer) error {
 	flags := flag.NewFlagSet("glockenspiel-bar-reference", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	input := flags.String("input", "", "path to geometry JSON")
+
 	count := flags.Int("modes", 4, "number of elastic bending modes (1–8)")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return nil
 		}
+
 		return err
 	}
+
 	if *input == "" || flags.NArg() != 0 {
 		return errors.New("usage: glockenspiel-bar-reference -input BAR.json [-modes N]")
 	}
+
 	f, err := os.Open(*input)
 	if err != nil {
 		return err
 	}
-	defer f.Close()
+
+	defer func() { _ = f.Close() }()
+
 	decoder := json.NewDecoder(f)
 	decoder.DisallowUnknownFields()
+
 	var bar geometry
 	if err := decoder.Decode(&bar); err != nil {
 		return fmt.Errorf("decode geometry: %w", err)
 	}
+
 	var extra json.RawMessage
 	if err := decoder.Decode(&extra); !errors.Is(err, io.EOF) {
 		return errors.New("input must contain exactly one geometry object")
 	}
+
 	result, err := solve(bar, *count)
 	if err != nil {
 		return err
 	}
+
 	encoder := json.NewEncoder(out)
 	encoder.SetIndent("", "  ")
+
 	return encoder.Encode(result)
 }
