@@ -16,18 +16,19 @@ A small, fast, SIMD-friendly oscillator bank and the tooling around it:
 
 ## Phase index
 
-| Phase | Title                        | Status                                    |
-| ----- | ---------------------------- | ----------------------------------------- |
-| 0     | Unblock                      | done                                      |
-| 1     | Configurable oscillator bank | done                                      |
-| 2     | Real SIMD on three targets   | done                                      |
-| 3     | Optimizer                    | done                                      |
-| 4     | Serve and the optimizer UI   | done                                      |
-| 5     | Web app                      | open — 5.1–5.6 done; payload size remains |
-| 6     | Split out VST3               | done                                      |
-| 7     | Documentation                | open — 7.1 and 7.2 done                   |
-| 8     | Training                     | done — 8.0–8.10                           |
-| 9     | Offline physical bar reference | planned — one measured bar first      |
+| Phase | Title                          | Status                                                  |
+| ----- | ------------------------------ | ------------------------------------------------------- |
+| 0     | Unblock                        | done                                                    |
+| 1     | Configurable oscillator bank   | done                                                    |
+| 2     | Real SIMD on three targets     | done                                                    |
+| 3     | Optimizer                      | done                                                    |
+| 4     | Serve and the optimizer UI     | done                                                    |
+| 5     | Web app                        | open — 5.1–5.6 done; payload size remains               |
+| 6     | Split out VST3                 | done                                                    |
+| 7     | Documentation                  | open — 7.1 and 7.2 done                                 |
+| 8     | Training                       | done — 8.0–8.10                                         |
+| 9     | Presets from the sample packs  | measured — outstanding promotion is a separate decision |
+| 10    | Offline physical bar reference | started — uniform bending baseline; measurement pending |
 
 Closed phases are summarised here and documented in full under [docs/](docs/); the detail that
 was in this file has moved there rather than been dropped.
@@ -1891,12 +1892,14 @@ instrument the app cannot presently play at pitch, which bears on promotion.
 ---
 
 
-## Phase 9: Offline physical bar reference
+## Phase 10: Offline physical bar reference
 
 This is a research path, not a replacement for the realtime SIMD oscillator bank or a dependency
 of the web app. Use it to test whether independently predicted bar modes and strike-position
 dependence improve the reduced instrument. See [Beaton & Scavone on 3D modal analysis of idiophone bars](https://pubmed.ncbi.nlm.nih.gov/34241415/).
 
+- [x] Add an analytical [uniform free-free bar baseline](docs/offline-bar-reference.md) with versioned
+      geometry input and mass-normalized strike participation. Test against a synthetic bar only.
 - [ ] Start with one measured steel bar: record geometry (including any undercut), material
       assumptions, support position, mallet and strike positions. Compare a free-free beam baseline
       to mesh-converged 3D elastic eigenmodes; label bending and torsional modes before fitting.

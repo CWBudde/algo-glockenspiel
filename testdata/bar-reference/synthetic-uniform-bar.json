@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic uniform rectangular bar; illustrative inputs, not measurements",
+  "length_m": 0.15,
+  "width_m": 0.025,
+  "thickness_m": 0.006,
+  "density_kg_m3": 7850,
+  "young_pa": 200000000000,
+  "strike_fractions": [0.25, 0.5, 0.75]
+}
